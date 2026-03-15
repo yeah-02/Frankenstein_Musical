@@ -1,0 +1,136 @@
+:root {
+    --spotlight-x: 50vw;
+    --spotlight-y: 50vh;
+    /* 조명 크기를 아까(45px)보다 아주 살짝 키운 60px로 설정했습니다 */
+    --spotlight-radius: 60px;
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #000;
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    user-select: none;
+}
+
+#stage {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    /* 향후 배경 이미지가 들어갈 자리 */
+    /* background: url('assets/background.png') center/cover no-repeat; */
+    background-color: #000;
+}
+
+#bg-image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: contain;
+    /* 화면 비율에 맞게 전체가 다 보이도록 변경 */
+    z-index: 1;
+    /* 제일 뒤에 위치 */
+}
+
+/* 푸른 조명 오버레이 레이어 (스포트라이트 효과) */
+#darkness-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    /* 이전의 심플한 푸른 빛 오버레이로 원복하되, 크기는 작은 상태 유지 */
+    background: radial-gradient(circle at var(--spotlight-x) var(--spotlight-y),
+            rgba(0, 50, 255, 0.45) 0%,
+            rgba(0, 50, 255, 0) var(--spotlight-radius));
+    z-index: 10;
+    /* 부드럽게 빛이 이동하도록 transition 설정 */
+    transition: background 0.05s ease-out;
+}
+
+/* 화면에 배치될 오브제 및 캐릭터 공통 속성 */
+.object {
+    position: absolute;
+    /* 조명 오버레이 아래에 있어야 어둠에 가려지다가 빛을 받을 수 있음 */
+    z-index: 5;
+    /* 원본 이미지 비율 유지 */
+    object-fit: contain;
+}
+
+/* 
+  각 오브제/캐릭터의 위치와 크기 조절값 
+  (동일한 위치에서 변해야 하는 요소(예: 머신-작동머신)는 콤마(,)로 그룹화합니다.)
+*/
+
+#obj-machine,
+#obj-machine-working {
+    top: 16%;
+    left: 32%;
+    width: 600px;
+}
+
+#obj-desk {
+    top: 65%;
+    left: 45%;
+    width: 300px;
+}
+
+#char-created {
+    top: 73%;
+    left: 50%;
+    width: 200px;
+}
+
+#char-maruta {
+    top: 65%;
+    left: 35%;
+    width: 500px;
+}
+
+#char-victor {
+    top: 65%;
+    left: 70%;
+    width: 250px;
+}
+
+/* 전환(Fade) 애니메이션을 위한 공통 속성 */
+.static-obj,
+.hidden-char {
+    transition: opacity 0.5s ease-in-out;
+}
+
+/* 평소에는 보이지 않는 캐릭터들 (JavaScript로 손 위치에 따라 opacity 조절) */
+.hidden-char {
+    opacity: 0;
+}
+
+/* 상태 텍스트 UI */
+#ui-layer {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    z-index: 20;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+#ui-layer h1 {
+    font-size: 1.5rem;
+    margin: 0 0 10px 0;
+}
+
+#ui-layer p {
+    margin: 0;
+    font-size: 1rem;
+    color: #ddd;
+}
+
+#webcam {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+    z-index: -1;
+}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>프랑켄슈타인 인터랙티브 무대</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- MediaPipe 라이브러리 (CDN) -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"
+        crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <div id="ui-layer">
+        <h1 id="status-text">카메라 권한을 확인 중입니다...</h1>
+        <p>웹캠을 향해 손을 들고 움직여 보세요. 손끝 방향으로 스포트라이트가 비칩니다.</p>
+    </div>
+
+    <!-- 전체 무대 구역 -->
+    <div id="stage">
+        <!-- 배경 이미지 -->
+        <img id="bg-image" src="assets/Frankenstain_background.jpeg" alt="배경">
+
+        <!-- 오브제 및 캐릭터 (원하는 크기/위치로 조절 가능하도록 CSS 변수 혹은 클래스 적용) -->
+        <!-- 기계 (기본 상태와 작동 상태) -->
+        <img id="obj-machine" class="object static-obj" src="assets/creation_machine_Trans.png" alt="생명창조 기계">
+        <img id="obj-machine-working" class="object hidden-char" src="assets/creation_machine_Working_Trans.png"
+            alt="작동하는 기계">
+
+        <img id="obj-desk" class="object hidden-char" src="assets/Creation_desk_trans.png" alt="창조 책상">
+
+        <!-- 등장인물/특수 형태 (마우스/손 인식에 따라 인터랙션을 줄 대상들) -->
+        <img id="char-maruta" class="object static-obj" src="assets/maruta_Final_trans.png" alt="마루타">
+        <img id="char-created" class="object hidden-char" src="assets/Created_F_Trans.png" alt="탄생한 존재">
+        <img id="char-victor" class="object hidden-char" src="assets/Victor_trans.png" alt="빅터">
+
+        <!-- 어둠 대신 푸른 조명을 보여줄 오버레이 -->
+        <div id="darkness-overlay"></div>
+    </div>
+
+    <!-- 손 인식을 위해 영상을 캡처할 보이지 않는 웹캠 엘리먼트 -->
+    <video id="webcam" autoplay playsinline></video>
+
+    <!-- 사용자 정의 스크립트 -->
+    <script src="script.js"></script>
+</body>
+
+</html>
